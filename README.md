@@ -16,12 +16,12 @@ A verified end-to-end production marketplace workflow is **not** claimed. The cu
 | Persistence | SQLite in the legacy application |
 | AI workflow | Gemini/vision-assisted extraction and structured processing code |
 | Marketplace | eBay integration code exists; live OAuth and end-to-end publishing are not verified |
-| Human approval / publishing gates | Security work proposed in [draft PR #253](https://github.com/JenR8ed/AI-List-Assist/pull/253); not merged |
+| Human approval / publishing gates | Local session sign-in, CSRF, persisted draft approval, and publishing disabled by default merged in PR #253; production readiness and live eBay OAuth/publishing not claimed |
 | Test coverage | Regression and smoke tests exist; test scope is documented in the main README |
 
 ## Engineering priorities
 
-1. **Security boundaries:** complete human review of session authentication, CSRF protection, server-side approval, and default-off publishing safeguards.
+1. **Security boundaries:** maintain and regression-test the merged session authentication, CSRF protection, server-side approval, and default-off publishing safeguards before any credential-based or deployment work.
 2. **Regression reliability:** keep tests aligned with the actual behavior and isolate test data from developer files.
 3. **AI workflow quality:** validate structured outputs, handle uncertain model responses, and build repeatable evaluation practices.
 4. **Migration:** move incrementally from Flask/Jinja/SQLite toward FastAPI, Pydantic/SQLModel, PostgreSQL, and React/Next.js.
